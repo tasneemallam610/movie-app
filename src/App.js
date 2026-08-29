@@ -1,24 +1,47 @@
-import logo from './logo.svg';
+
 import './App.css';
+import Add from './components/add';
+import Header from './components/header';
+import React from 'react';
+import Watched from './components/watched';
+import Watchlist from './components/watchlist';
+import {BrowserRouter as Router , Routes, Route} from "react-router-dom" 
+import ContextProvider from './components/context/globalcontext';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+    <Router>
+      <ContextProvider>
+ <Header />
+ <Routes>
+
+<Route path="/" element={<Watchlist/>}></Route>
+<Route path="/watched" element={<Watched/>}></Route>
+<Route path="/add" element={<Add/>}></Route>
+
+
+
+
+
+
+
+
+ </Routes>
+
+
+
+
+
+
+
+
+
+</ContextProvider>
+    </Router>
+   
+
+    </>
   );
 }
 
